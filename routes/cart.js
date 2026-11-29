@@ -1,5 +1,6 @@
 const express = require("express");
 const db = require("../db");
+const { getOrderWithItems } = require("../db/orders");
 
 const router = express.Router();
 
@@ -89,6 +90,78 @@ router.post("/:cartId", async (req, res) => {
   );
 
   res.json(await getCartWithItems(req.cart));
+});
+
+// POST /cart/1/checkout: every step succeeds together or none of them happen
+router.post("/:cartId/checkout", async (req, res) => {
+  // a transaction needs one connection for all its queries, not the shared pool
+  const client = await db.pool.connect();
+
+  try {
+    await client.query("BEGIN");
+
+    // FOR UPDATE locks these product rows until we finish, so two checkouts can't sell the same stock
+    const { rows: items } = await client.query(
+      `SELECT ci.product_id, ci.quantity, p.name, p.price, p.stock
+       FROM cart_items ci
+       JOIN products p ON p.id = ci.product_id
+       WHERE ci.cart_id = $1
+       FOR UPDATE OF p`,
+      [req.cart.id]
+    );
+
+    if (items.length === 0) {
+      await client.query("ROLLBACK");
+      return res.status(400).json({ error: "Cart is empty" });
+    }
+
+    // stock may have dropped since the item went into the cart
+    const shortItem = items.find((item) => item.quantity > item.stock);
+    if (shortItem) {
+      await client.query("ROLLBACK");
+      return res.status(409).json({ error: `Not enough stock for ${shortItem.name}` });
+    }
+
+    const total = Math.round(items.reduce((sum, item) => sum + item.price * item.quantity, 0) * 100) / 100;
+
+    const { rows } = await client.query(
+      "INSERT INTO orders (user_id, total) VALUES ($1, $2) RETURNING *",
+      [req.user.id, total]
+    );
+    const order = rows[0];
+
+    // copy the cart into the order, saving today's price with each item
+    await client.query(
+      `INSERT INTO order_items (order_id, product_id, quantity, price)
+       SELECT $1, ci.product_id, ci.quantity, p.price
+       FROM cart_items ci
+       JOIN products p ON p.id = ci.product_id
+       WHERE ci.cart_id = $2`,
+      [order.id, req.cart.id]
+    );
+
+    // take the sold quantities off the shelf
+    await client.query(
+      `UPDATE products p
+       SET stock = p.stock - ci.quantity
+       FROM cart_items ci
+       WHERE ci.product_id = p.id AND ci.cart_id = $1`,
+      [req.cart.id]
+    );
+
+    // empty the cart, but keep the cart itself for next time
+    await client.query("DELETE FROM cart_items WHERE cart_id = $1", [req.cart.id]);
+
+    await client.query("COMMIT");
+    res.status(201).json(await getOrderWithItems(order));
+  } catch (err) {
+    // anything failed, so undo every step above
+    await client.query("ROLLBACK");
+    throw err;
+  } finally {
+    // always hand the connection back to the pool
+    client.release();
+  }
 });
 
 module.exports = router;
