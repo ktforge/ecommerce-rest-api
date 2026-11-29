@@ -8,6 +8,8 @@ const db = require("./db");
 const passport = require("./config/passport");
 const authRouter = require("./routes/auth");
 const productsRouter = require("./routes/products");
+const usersRouter = require("./routes/users");
+const requireLogin = require("./middleware/requireLogin");
 
 const app = express();
 // use the PORT from the environment if there is one, otherwise 3000
@@ -33,6 +35,9 @@ app.use(authRouter);
 
 // browsing is public, no login needed
 app.use("/products", productsRouter);
+
+// every /users route needs a logged in session
+app.use("/users", requireLogin, usersRouter);
 
 // quick check that the server is up
 app.get("/", (req, res) => {
