@@ -10,6 +10,7 @@ const authRouter = require("./routes/auth");
 const productsRouter = require("./routes/products");
 const usersRouter = require("./routes/users");
 const requireLogin = require("./middleware/requireLogin");
+const cartRouter = require("./routes/cart");
 
 const app = express();
 // use the PORT from the environment if there is one, otherwise 3000
@@ -38,6 +39,9 @@ app.use("/products", productsRouter);
 
 // every /users route needs a logged in session
 app.use("/users", requireLogin, usersRouter);
+
+// carts belong to a user, so login is required
+app.use("/cart", requireLogin, cartRouter);
 
 // quick check that the server is up
 app.get("/", (req, res) => {
