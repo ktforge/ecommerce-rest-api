@@ -8,7 +8,7 @@ const router = express.Router();
 router.get("/", async (req, res) => {
   const { rows } = await db.query(
     "SELECT id, total, status, created_at FROM orders WHERE user_id = $1 ORDER BY created_at DESC",
-    [req.user.id]
+    [req.user.id],
   );
   res.json(rows);
 });
@@ -19,7 +19,9 @@ router.param("orderId", async (req, res, next, orderId) => {
     if (!/^\d+$/.test(orderId)) {
       return res.status(404).json({ error: "Order not found" });
     }
-    const { rows } = await db.query("SELECT * FROM orders WHERE id = $1", [orderId]);
+    const { rows } = await db.query("SELECT * FROM orders WHERE id = $1", [
+      orderId,
+    ]);
     if (rows.length === 0) {
       return res.status(404).json({ error: "Order not found" });
     }

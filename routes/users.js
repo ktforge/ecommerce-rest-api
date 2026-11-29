@@ -9,7 +9,9 @@ const USER_FIELDS = "id, username, email, first_name, last_name, created_at";
 
 // GET /users
 router.get("/", async (req, res) => {
-  const { rows } = await db.query(`SELECT ${USER_FIELDS} FROM users ORDER BY id`);
+  const { rows } = await db.query(
+    `SELECT ${USER_FIELDS} FROM users ORDER BY id`,
+  );
   res.json(rows);
 });
 
@@ -20,14 +22,19 @@ router.param("userId", (req, res, next, userId) => {
   }
   // checked before looking anything up, so nobody can probe which ids exist
   if (Number(userId) !== req.user.id) {
-    return res.status(403).json({ error: "You can only access your own account" });
+    return res
+      .status(403)
+      .json({ error: "You can only access your own account" });
   }
   next();
 });
 
 // GET /users/1
 router.get("/:userId", async (req, res) => {
-  const { rows } = await db.query(`SELECT ${USER_FIELDS} FROM users WHERE id = $1`, [req.params.userId]);
+  const { rows } = await db.query(
+    `SELECT ${USER_FIELDS} FROM users WHERE id = $1`,
+    [req.params.userId],
+  );
   if (rows.length === 0) {
     return res.status(404).json({ error: "User not found" });
   }
@@ -51,7 +58,13 @@ router.put("/:userId", async (req, res) => {
          password_hash = COALESCE($4, password_hash)
        WHERE id = $5
        RETURNING ${USER_FIELDS}`,
-      [email ?? null, first_name ?? null, last_name ?? null, passwordHash, req.params.userId]
+      [
+        email ?? null,
+        first_name ?? null,
+        last_name ?? null,
+        passwordHash,
+        req.params.userId,
+      ],
     );
     res.json(rows[0]);
   } catch (err) {

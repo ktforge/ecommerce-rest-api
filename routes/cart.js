@@ -12,21 +12,28 @@ async function getCartWithItems(cart) {
      JOIN products p ON p.id = ci.product_id
      WHERE ci.cart_id = $1
      ORDER BY p.name`,
-    [cart.id]
+    [cart.id],
   );
   // round to cents so adding prices doesn't leave tiny decimal leftovers
-  const total = Math.round(items.reduce((sum, item) => sum + item.line_total, 0) * 100) / 100;
+  const total =
+    Math.round(items.reduce((sum, item) => sum + item.line_total, 0) * 100) /
+    100;
   return { id: cart.id, user_id: cart.user_id, items, total };
 }
 
 // POST /cart: one cart per user, so hand back the existing one if it's there
 router.post("/", async (req, res) => {
-  const existing = await db.query("SELECT * FROM carts WHERE user_id = $1", [req.user.id]);
+  const existing = await db.query("SELECT * FROM carts WHERE user_id = $1", [
+    req.user.id,
+  ]);
   if (existing.rows.length > 0) {
     return res.status(200).json(await getCartWithItems(existing.rows[0]));
   }
 
-  const { rows } = await db.query("INSERT INTO carts (user_id) VALUES ($1) RETURNING *", [req.user.id]);
+  const { rows } = await db.query(
+    "INSERT INTO carts (user_id) VALUES ($1) RETURNING *",
+    [req.user.id],
+  );
   res.status(201).json(await getCartWithItems(rows[0]));
 });
 
@@ -36,7 +43,9 @@ router.param("cartId", async (req, res, next, cartId) => {
     if (!/^\d+$/.test(cartId)) {
       return res.status(404).json({ error: "Cart not found" });
     }
-    const { rows } = await db.query("SELECT * FROM carts WHERE id = $1", [cartId]);
+    const { rows } = await db.query("SELECT * FROM carts WHERE id = $1", [
+      cartId,
+    ]);
     if (rows.length === 0) {
       return res.status(404).json({ error: "Cart not found" });
     }
@@ -61,11 +70,20 @@ router.post("/:cartId", async (req, res) => {
   const { productId, quantity } = req.body;
 
   // both have to be whole numbers, and quantity at least 1
-  if (!Number.isInteger(productId) || !Number.isInteger(quantity) || quantity < 1) {
-    return res.status(400).json({ error: "productId and a quantity of at least 1 are required" });
+  if (
+    !Number.isInteger(productId) ||
+    !Number.isInteger(quantity) ||
+    quantity < 1
+  ) {
+    return res
+      .status(400)
+      .json({ error: "productId and a quantity of at least 1 are required" });
   }
 
-  const product = await db.query("SELECT id, stock FROM products WHERE id = $1", [productId]);
+  const product = await db.query(
+    "SELECT id, stock FROM products WHERE id = $1",
+    [productId],
+  );
   if (product.rows.length === 0) {
     return res.status(404).json({ error: "Product not found" });
   }
@@ -73,7 +91,7 @@ router.post("/:cartId", async (req, res) => {
   // count what's already in the cart so the total can't go over stock
   const inCart = await db.query(
     "SELECT quantity FROM cart_items WHERE cart_id = $1 AND product_id = $2",
-    [req.cart.id, productId]
+    [req.cart.id, productId],
   );
   const alreadyInCart = inCart.rows.length > 0 ? inCart.rows[0].quantity : 0;
   if (alreadyInCart + quantity > product.rows[0].stock) {
@@ -86,7 +104,7 @@ router.post("/:cartId", async (req, res) => {
      VALUES ($1, $2, $3)
      ON CONFLICT (cart_id, product_id)
      DO UPDATE SET quantity = cart_items.quantity + EXCLUDED.quantity`,
-    [req.cart.id, productId, quantity]
+    [req.cart.id, productId, quantity],
   );
 
   res.json(await getCartWithItems(req.cart));
@@ -107,7 +125,7 @@ router.post("/:cartId/checkout", async (req, res) => {
        JOIN products p ON p.id = ci.product_id
        WHERE ci.cart_id = $1
        FOR UPDATE OF p`,
-      [req.cart.id]
+      [req.cart.id],
     );
 
     if (items.length === 0) {
@@ -119,14 +137,19 @@ router.post("/:cartId/checkout", async (req, res) => {
     const shortItem = items.find((item) => item.quantity > item.stock);
     if (shortItem) {
       await client.query("ROLLBACK");
-      return res.status(409).json({ error: `Not enough stock for ${shortItem.name}` });
+      return res
+        .status(409)
+        .json({ error: `Not enough stock for ${shortItem.name}` });
     }
 
-    const total = Math.round(items.reduce((sum, item) => sum + item.price * item.quantity, 0) * 100) / 100;
+    const total =
+      Math.round(
+        items.reduce((sum, item) => sum + item.price * item.quantity, 0) * 100,
+      ) / 100;
 
     const { rows } = await client.query(
       "INSERT INTO orders (user_id, total) VALUES ($1, $2) RETURNING *",
-      [req.user.id, total]
+      [req.user.id, total],
     );
     const order = rows[0];
 
@@ -137,7 +160,7 @@ router.post("/:cartId/checkout", async (req, res) => {
        FROM cart_items ci
        JOIN products p ON p.id = ci.product_id
        WHERE ci.cart_id = $2`,
-      [order.id, req.cart.id]
+      [order.id, req.cart.id],
     );
 
     // take the sold quantities off the shelf
@@ -146,11 +169,13 @@ router.post("/:cartId/checkout", async (req, res) => {
        SET stock = p.stock - ci.quantity
        FROM cart_items ci
        WHERE ci.product_id = p.id AND ci.cart_id = $1`,
-      [req.cart.id]
+      [req.cart.id],
     );
 
     // empty the cart, but keep the cart itself for next time
-    await client.query("DELETE FROM cart_items WHERE cart_id = $1", [req.cart.id]);
+    await client.query("DELETE FROM cart_items WHERE cart_id = $1", [
+      req.cart.id,
+    ]);
 
     await client.query("COMMIT");
     res.status(201).json(await getOrderWithItems(order));

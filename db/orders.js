@@ -8,7 +8,7 @@ async function getOrderWithItems(order) {
      JOIN products p ON p.id = oi.product_id
      WHERE oi.order_id = $1
      ORDER BY p.name`,
-    [order.id]
+    [order.id],
   );
   return { ...order, items };
 }

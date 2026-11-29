@@ -1,7 +1,7 @@
 {
   "name": "ecommerce-rest-api",
   "version": "1.0.0",
-  "description": "",
+  "description": "E-commerce REST API built with Express, PostgreSQL, Passport, and Swagger",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

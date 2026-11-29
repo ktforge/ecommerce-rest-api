@@ -31,7 +31,7 @@ app.use(
     resave: false,
     saveUninitialized: false,
     cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 * 24 },
-  })
+  }),
 );
 app.use(passport.initialize());
 app.use(passport.session());
@@ -52,14 +52,16 @@ app.use("/cart", requireLogin, cartRouter);
 app.use("/orders", requireLogin, ordersRouter);
 
 // turns openapi.yaml into a live docs page at /api-docs
-const openapiDoc = YAML.parse(fs.readFileSync(path.join(__dirname, "openapi.yaml"), "utf8"));
+const openapiDoc = YAML.parse(
+  fs.readFileSync(path.join(__dirname, "openapi.yaml"), "utf8"),
+);
 app.use(
   "/api-docs",
   swaggerUi.serve,
   swaggerUi.setup(openapiDoc, {
     // send the session cookie along when testing protected routes from the page
     swaggerOptions: { withCredentials: true },
-  })
+  }),
 );
 
 // quick check that the server is up
