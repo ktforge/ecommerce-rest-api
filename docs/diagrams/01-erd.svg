@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="720" viewBox="0 0 1440 720" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+</defs>
+<rect width="1440" height="720" fill="#F6F7F8"/>
+<text x="40" y="48" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1C1C1C">Database design (ERD)</text>
+<text x="40" y="74" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6B7280">7 tables. Arrows point from a foreign key to the row it references. 1 = one, N = many.</text>
+<rect x="40" y="150" width="220" height="90" rx="8" fill="#FFFFFF" stroke="#D0D4D9" stroke-width="1.6"/>
+<path d="M40,184 L40,158 Q40,150 48,150 L252,150 Q260,150 260,158 L260,184 z" fill="#2563EB"/>
+<text x="52" y="172" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">categories</text>
+<text x="52" y="201" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="600" fill="#1C1C1C">id</text>
+<rect x="225.0" y="189" width="25.0" height="16" rx="4" fill="#DBEAFE"/>
+<text x="237.5" y="201" text-anchor="middle" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563EB">PK</text>
+<text x="217.0" y="201" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">SERIAL</text>
+<text x="52" y="225" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="600" fill="#1C1C1C">name</text>
+<rect x="225.0" y="213" width="25.0" height="16" rx="4" fill="#DBEAFE"/>
+<text x="237.5" y="225" text-anchor="middle" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563EB">UQ</text>
+<text x="217.0" y="225" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">VARCHAR(50)</text>
+<rect x="320" y="150" width="220" height="210" rx="8" fill="#FFFFFF" stroke="#D0D4D9" stroke-width="1.6"/>
+<path d="M320,184 L320,158 Q320,150 328,150 L532,150 Q540,150 540,158 L540,184 z" fill="#2563EB"/>
+<text x="332" y="172" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">products</text>
+<text x="332" y="201" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="600" fill="#1C1C1C">id</text>
+<rect x="505.0" y="189" width="25.0" height="16" rx="4" fill="#DBEAFE"/>
+<text x="517.5" y="201" text-anchor="middle" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563EB">PK</text>
+<text x="497.0" y="201" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">SERIAL</text>
+<text x="332" y="225" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="400" fill="#1C1C1C">name</text>
+<text x="530" y="225" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">VARCHAR(100)</text>
+<text x="332" y="249" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="400" fill="#1C1C1C">description</text>
+<text x="530" y="249" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">TEXT</text>
+<text x="332" y="273" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="400" fill="#1C1C1C">price</text>
+<text x="530" y="273" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">NUMERIC(10,2)</text>
+<text x="332" y="297" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="400" fill="#1C1C1C">stock</text>
+<text x="530" y="297" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">INTEGER</text>
+<text x="332" y="321" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="600" fill="#1C1C1C">category_id</text>
+<rect x="505.0" y="309" width="25.0" height="16" rx="4" fill="#DBEAFE"/>
+<text x="517.5" y="321" text-anchor="middle" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563EB">FK</text>
+<text x="497.0" y="321" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">INT</text>
+<text x="332" y="345" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="400" fill="#1C1C1C">created_at</text>
+<text x="530" y="345" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">TIMESTAMPTZ</text>
+<rect x="600" y="110" width="220" height="114" rx="8" fill="#FFFFFF" stroke="#D0D4D9" stroke-width="1.6"/>
+<path d="M600,144 L600,118 Q600,110 608,110 L812,110 Q820,110 820,118 L820,144 z" fill="#2563EB"/>
+<text x="612" y="132" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">cart_items</text>
+<text x="612" y="161" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="600" fill="#1C1C1C">cart_id</text>
+<rect x="765.5" y="149" width="44.5" height="16" rx="4" fill="#DBEAFE"/>
+<text x="787.75" y="161" text-anchor="middle" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563EB">PK FK</text>
+<text x="757.5" y="161" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">INT</text>
+<text x="612" y="185" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="600" fill="#1C1C1C">product_id</text>
+<rect x="765.5" y="173" width="44.5" height="16" rx="4" fill="#DBEAFE"/>
+<text x="787.75" y="185" text-anchor="middle" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563EB">PK FK</text>
+<text x="757.5" y="185" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">INT</text>
+<text x="612" y="209" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="400" fill="#1C1C1C">quantity</text>
+<text x="810" y="209" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">INTEGER</text>
+<rect x="600" y="440" width="220" height="138" rx="8" fill="#FFFFFF" stroke="#D0D4D9" stroke-width="1.6"/>
+<path d="M600,474 L600,448 Q600,440 608,440 L812,440 Q820,440 820,448 L820,474 z" fill="#2563EB"/>
+<text x="612" y="462" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">order_items</text>
+<text x="612" y="491" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="600" fill="#1C1C1C">order_id</text>
+<rect x="765.5" y="479" width="44.5" height="16" rx="4" fill="#DBEAFE"/>
+<text x="787.75" y="491" text-anchor="middle" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563EB">PK FK</text>
+<text x="757.5" y="491" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">INT</text>
+<text x="612" y="515" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="600" fill="#1C1C1C">product_id</text>
+<rect x="765.5" y="503" width="44.5" height="16" rx="4" fill="#DBEAFE"/>
+<text x="787.75" y="515" text-anchor="middle" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563EB">PK FK</text>
+<text x="757.5" y="515" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">INT</text>
+<text x="612" y="539" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="400" fill="#1C1C1C">quantity</text>
+<text x="810" y="539" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">INTEGER</text>
+<text x="612" y="563" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="400" fill="#1C1C1C">price</text>
+<text x="810" y="563" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">NUMERIC(10,2)</text>
+<rect x="880" y="110" width="220" height="114" rx="8" fill="#FFFFFF" stroke="#D0D4D9" stroke-width="1.6"/>
+<path d="M880,144 L880,118 Q880,110 888,110 L1092,110 Q1100,110 1100,118 L1100,144 z" fill="#2563EB"/>
+<text x="892" y="132" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">carts</text>
+<text x="892" y="161" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="600" fill="#1C1C1C">id</text>
+<rect x="1065.0" y="149" width="25.0" height="16" rx="4" fill="#DBEAFE"/>
+<text x="1077.5" y="161" text-anchor="middle" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563EB">PK</text>
+<text x="1057.0" y="161" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">SERIAL</text>
+<text x="892" y="185" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="600" fill="#1C1C1C">user_id</text>
+<rect x="1045.5" y="173" width="44.5" height="16" rx="4" fill="#DBEAFE"/>
+<text x="1067.75" y="185" text-anchor="middle" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563EB">FK UQ</text>
+<text x="1037.5" y="185" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">INT</text>
+<text x="892" y="209" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="400" fill="#1C1C1C">created_at</text>
+<text x="1090" y="209" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">TIMESTAMPTZ</text>
+<rect x="880" y="440" width="220" height="162" rx="8" fill="#FFFFFF" stroke="#D0D4D9" stroke-width="1.6"/>
+<path d="M880,474 L880,448 Q880,440 888,440 L1092,440 Q1100,440 1100,448 L1100,474 z" fill="#2563EB"/>
+<text x="892" y="462" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">orders</text>
+<text x="892" y="491" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="600" fill="#1C1C1C">id</text>
+<rect x="1065.0" y="479" width="25.0" height="16" rx="4" fill="#DBEAFE"/>
+<text x="1077.5" y="491" text-anchor="middle" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563EB">PK</text>
+<text x="1057.0" y="491" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">SERIAL</text>
+<text x="892" y="515" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="600" fill="#1C1C1C">user_id</text>
+<rect x="1065.0" y="503" width="25.0" height="16" rx="4" fill="#DBEAFE"/>
+<text x="1077.5" y="515" text-anchor="middle" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563EB">FK</text>
+<text x="1057.0" y="515" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">INT</text>
+<text x="892" y="539" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="400" fill="#1C1C1C">total</text>
+<text x="1090" y="539" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">NUMERIC(10,2)</text>
+<text x="892" y="563" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="400" fill="#1C1C1C">status</text>
+<text x="1090" y="563" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">VARCHAR(20)</text>
+<text x="892" y="587" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="400" fill="#1C1C1C">created_at</text>
+<text x="1090" y="587" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">TIMESTAMPTZ</text>
+<rect x="1160" y="230" width="220" height="210" rx="8" fill="#FFFFFF" stroke="#D0D4D9" stroke-width="1.6"/>
+<path d="M1160,264 L1160,238 Q1160,230 1168,230 L1372,230 Q1380,230 1380,238 L1380,264 z" fill="#2563EB"/>
+<text x="1172" y="252" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">users</text>
+<text x="1172" y="281" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="600" fill="#1C1C1C">id</text>
+<rect x="1345.0" y="269" width="25.0" height="16" rx="4" fill="#DBEAFE"/>
+<text x="1357.5" y="281" text-anchor="middle" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563EB">PK</text>
+<text x="1337.0" y="281" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">SERIAL</text>
+<text x="1172" y="305" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="600" fill="#1C1C1C">username</text>
+<rect x="1345.0" y="293" width="25.0" height="16" rx="4" fill="#DBEAFE"/>
+<text x="1357.5" y="305" text-anchor="middle" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563EB">UQ</text>
+<text x="1337.0" y="305" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">VARCHAR(50)</text>
+<text x="1172" y="329" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="600" fill="#1C1C1C">email</text>
+<rect x="1345.0" y="317" width="25.0" height="16" rx="4" fill="#DBEAFE"/>
+<text x="1357.5" y="329" text-anchor="middle" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563EB">UQ</text>
+<text x="1337.0" y="329" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">VARCHAR(255)</text>
+<text x="1172" y="353" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="400" fill="#1C1C1C">password_hash</text>
+<text x="1370" y="353" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">TEXT</text>
+<text x="1172" y="377" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="400" fill="#1C1C1C">first_name</text>
+<text x="1370" y="377" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">VARCHAR(50)</text>
+<text x="1172" y="401" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="400" fill="#1C1C1C">last_name</text>
+<text x="1370" y="401" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">VARCHAR(50)</text>
+<text x="1172" y="425" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12" font-weight="400" fill="#1C1C1C">created_at</text>
+<text x="1370" y="425" text-anchor="end" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="400" fill="#6B7280">TIMESTAMPTZ</text>
+<path d="M320,316 L290.0,316 L290.0,196 L260,196" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="312" y="310" text-anchor="end" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#2563EB">N</text>
+<text x="268" y="190" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#2563EB">1</text>
+<path d="M600,180 L570,180 L570,196 L540,196" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="592" y="174" text-anchor="end" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#2563EB">N</text>
+<text x="548" y="190" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#2563EB">1</text>
+<path d="M600,510 L585,510 L585,204 L540,204" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="592" y="504" text-anchor="end" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#2563EB">N</text>
+<path d="M820,156 L880,156" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="828" y="150" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#2563EB">N</text>
+<text x="872" y="150" text-anchor="end" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#2563EB">1</text>
+<path d="M820,486 L880,486" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="828" y="480" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#2563EB">N</text>
+<text x="872" y="480" text-anchor="end" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#2563EB">1</text>
+<path d="M1100,180 L1130,180 L1130,272 L1160,272" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="1108" y="174" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#2563EB">1</text>
+<text x="1152" y="266" text-anchor="end" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#2563EB">1</text>
+<path d="M1100,510 L1145,510 L1145,282 L1160,282" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="1108" y="504" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#2563EB">N</text>
+<text x="40" y="610" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1C1C1C">Relationships</text>
+<text x="40" y="632" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B7280">categories 1 to N products</text>
+<text x="40" y="650" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B7280">users 1 to 1 carts  (user_id is unique)</text>
+<text x="40" y="668" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B7280">carts N to N products  through cart_items</text>
+<text x="40" y="686" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B7280">users 1 to N orders</text>
+<text x="40" y="704" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B7280">orders N to N products  through order_items</text>
+<text x="600" y="650" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B7280">order_items.price saves what the customer paid, even if the product price changes later.</text>
+<text x="600" y="670" text-anchor="start" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B7280">password_hash stores a bcrypt hash, never the real password.</text>
+<text x="1428" y="708" text-anchor="end" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#6B7280">Database design</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphOGYyMTZhYS0xM2VkLTRmNzAtOGI3NC1kZTMxYmJjOTU2YmQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMwp0kz4aohcKA/f3gm7akwAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphOGIwYTVhMS0xMDI3LTRjZjUtYWFiYy03ZTc3ZWUyZTJjZDJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoxlKydp4QRv2rHgn/8zyUpgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggvdqONZIzdT2LG52gUCDpnKW8JnW2CmGRj2vxgTZb5kqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIz3IbAW4WoNQnu93wjTq4IAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMPGFymfC+b80bWifQSHiO4iviuLT7U3h+FLAPiUEBeOZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GVNyZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmE4ZjIxNmFhLTEzZWQtNGY3MC04Yjc0LWRlMzFiYmM5NTZiZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjUxYjZlZmU5LTI0MDQtNDM2OC04NDNhLTZmZGE3NjE1MmFjM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC92o41kjN1PYsbnaBQIOmcpbwmdbYKYZGPa/GBNlvmSqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggcQnrfompB3ClOJDI2yceEt2Jr5SVbqbtE6cCuyEma/uiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg5IMkTu6gOg+sT/6txka/gT464S4aSo4khgqgZUEXlnJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQE97WuLNVzZSBnDONu2SbkYGBkl+vHYn0Ubtcfl8+TgLn1zMJT8moFE6AdyNBg28eG+ouHuN7oS+p0W8MoRlO1I=</c2pa:manifest></metadata></svg>
