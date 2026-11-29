@@ -1,5 +1,7 @@
-const { Pool } = require("pg");
+const { Pool, types } = require("pg");
 
+// NUMERIC (type 1700) comes back as a string by default, so turn it into a number
+types.setTypeParser(1700, (value) => parseFloat(value));
 
 // pg reads PGHOST, PGUSER, PGPASSWORD and the rest from .env on its own
 const pool = new Pool();

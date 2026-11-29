@@ -1,12 +1,13 @@
 // loads the variables from .env into process.env
 require("dotenv").config();
 
-
+const express = require("express");
 const session = require("express-session");
+
+const db = require("./db");
 const passport = require("./config/passport");
 const authRouter = require("./routes/auth");
-const express = require("express");
-const db = require("./db");
+const productsRouter = require("./routes/products");
 
 const app = express();
 // use the PORT from the environment if there is one, otherwise 3000
@@ -27,8 +28,11 @@ app.use(
 app.use(passport.initialize());
 app.use(passport.session());
 
-// /register, and later /login and /logout
+// /register, /login, /logout
 app.use(authRouter);
+
+// browsing is public, no login needed
+app.use("/products", productsRouter);
 
 // quick check that the server is up
 app.get("/", (req, res) => {
