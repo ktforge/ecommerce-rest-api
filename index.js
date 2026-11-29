@@ -3,6 +3,10 @@ require("dotenv").config();
 
 const express = require("express");
 const session = require("express-session");
+const fs = require("fs");
+const path = require("path");
+const swaggerUi = require("swagger-ui-express");
+const YAML = require("yaml");
 
 const db = require("./db");
 const passport = require("./config/passport");
@@ -46,6 +50,17 @@ app.use("/cart", requireLogin, cartRouter);
 
 // orders belong to a user, so login is required
 app.use("/orders", requireLogin, ordersRouter);
+
+// turns openapi.yaml into a live docs page at /api-docs
+const openapiDoc = YAML.parse(fs.readFileSync(path.join(__dirname, "openapi.yaml"), "utf8"));
+app.use(
+  "/api-docs",
+  swaggerUi.serve,
+  swaggerUi.setup(openapiDoc, {
+    // send the session cookie along when testing protected routes from the page
+    swaggerOptions: { withCredentials: true },
+  })
+);
 
 // quick check that the server is up
 app.get("/", (req, res) => {
